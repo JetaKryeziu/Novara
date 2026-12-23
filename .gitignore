@@ -1,0 +1,53 @@
+# Java and Maven
+target/
+*.class
+
+# IDE configurations
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.sts4-cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secrets.*
+secrets/
+*.pem
+*.key
+*.p12
+*.jks
+
+# Private student materials
+uploads/
+storage/
+*.pdf
+
+# Local documentation and AI configuration
+docs/local/
+.agents/
+.codex/
+
+# Database backups
+db-dumps/
+*.dump
+
+# Frontend generated files
+node_modules/
+dist/
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
