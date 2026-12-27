@@ -85,6 +85,12 @@ includes the Maven Wrapper.
 
 ## Database Setup
 
+**N07 draft** — Starting the development profile runs Flyway V1 and V2
+automatically before Hibernate validates the schema. Review the
+[schema contract](N07.md) with the team before starting against MySQL.
+Use an empty development schema for the initial migration. Automatic
+baselining and Flyway cleaning are disabled.
+
 Novara uses separate database profiles:
 
 | Profile | Database | Purpose |
