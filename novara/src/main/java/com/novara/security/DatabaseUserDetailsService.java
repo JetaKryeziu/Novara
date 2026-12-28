@@ -2,7 +2,6 @@ package com.novara.security;
 
 import com.novara.dto.RegistrationRequest;
 import com.novara.repository.UserRepository;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -22,10 +21,6 @@ public class DatabaseUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) {
         var account = users.findByEmail(RegistrationRequest.normalizeEmail(username))
                 .orElseThrow(() -> new UsernameNotFoundException("Invalid credentials"));
-        return User.withUsername(account.getEmail())
-                .password(account.passwordHashForAuthentication())
-                .roles(account.getRole().getName().name())
-                .disabled(!account.isEnabled())
-                .build();
+        return new AccountPrincipal(account);
     }
 }

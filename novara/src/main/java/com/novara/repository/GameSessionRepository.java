@@ -11,6 +11,8 @@ public interface GameSessionRepository extends Repository<GameSession, Long> {
 
     Optional<GameSession> findById(Long id);
 
+    Optional<GameSession> findByIdAndStudentId(long id, long studentId);
+
     Optional<GameSession> findByStudentIdAndRequestKey(long studentId, String requestKey);
 
     List<GameSession> findByStudentIdAndStatusOrderByStartedAtDesc(long studentId, String status);
