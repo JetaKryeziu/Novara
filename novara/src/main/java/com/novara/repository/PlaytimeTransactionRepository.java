@@ -11,6 +11,8 @@ public interface PlaytimeTransactionRepository extends Repository<PlaytimeTransa
 
     Optional<PlaytimeTransaction> findById(Long id);
 
+    Optional<PlaytimeTransaction> findByIdAndStudentId(long id, long studentId);
+
     Optional<PlaytimeTransaction> findByStudentIdAndRequestKey(long studentId, String requestKey);
 
     @Query("select coalesce(sum(t.secondsDelta), 0) from PlaytimeTransaction t where t.student.id = ?1")
