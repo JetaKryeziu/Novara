@@ -1,11 +1,47 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title}">Novara</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap-5.3.9/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/novara.css}">
 </head>
 <body>
-    <h1 th:text="${title}">Novara</h1>
-    <p th:text="${message}"></p>
+<div class="container px-4">
+    <nav th:replace="~{fragments/home :: navigation}"></nav>
+    <main>
+        <section class="row align-items-center py-4 py-lg-5" aria-labelledby="identity">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="eyebrow text-uppercase fw-semibold mb-3" th:if="${accountEmail == null}">Your study space</p>
+                <p class="text-break mb-3" th:if="${accountEmail != null}">
+                    <span class="eyebrow text-uppercase fw-semibold d-block mb-1">Signed in as</span>
+                    <span th:text="${accountEmail}"></span>
+                </p>
+                <h1 id="identity" class="fw-bold mx-auto mx-md-0 mb-4" th:text="${message}">Explore. Learn. Play.</h1>
+                <p class="lead text-body-secondary mx-auto mx-md-0 mb-4">
+                    A first look at how Novara will turn your lecture notes into a galaxy of practice questions.
+                </p>
+                <a th:if="${accountEmail == null}" class="btn btn-lg btn-primary px-4 fw-semibold" th:href="@{/login}">
+                    Sign in to Novara <span aria-hidden="true" class="ms-2">→</span>
+                </a>
+                <a th:if="${accountEmail != null}" class="btn btn-lg btn-primary px-4 fw-semibold" href="#preview">
+                    Preview features <span aria-hidden="true" class="ms-2">↓</span>
+                </a>
+            </div>
+            <div class="col-md-6 mt-3 mt-md-0">
+                <img class="img-fluid d-block mx-auto" th:src="@{/images/orbit.svg}" width="660" height="510" alt="">
+            </div>
+        </section>
+        <section id="preview" class="pb-5" aria-labelledby="preview-title">
+            <h2 id="preview-title" class="h4 fw-semibold mb-4">Coming to Novara</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-3 g-lg-4">
+                <div th:replace="~{fragments/home :: feature('materials', 'Materials', 'Keep private lecture PDFs together by course and topic.')}"></div>
+                <div th:replace="~{fragments/home :: feature('galaxy', 'Galaxy', 'Explore a map of concepts and practice one question at a time.')}"></div>
+                <div th:replace="~{fragments/home :: feature('playtime', 'Playtime', 'Earn time to play when you master a new concept.')}"></div>
+            </div>
+        </section>
+    </main>
+</div>
 </body>
 </html>

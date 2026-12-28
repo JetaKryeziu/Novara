@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navigation" class="navbar py-3 border-bottom" aria-label="Main">
+    <span class="navbar-brand d-flex align-items-center gap-2 fs-4 fw-bold">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="12" fill="#aaa3ff"/>
+            <ellipse cx="20" cy="20" rx="20" ry="5" transform="rotate(-32 20 20)"
+                     fill="none" stroke="#eff2ff" stroke-width="2"/>
+            <circle cx="31" cy="5" r="2" fill="#7de2bf"/>
+        </svg>
+        <span th:text="${title}">Novara</span>
+    </span>
+    <a th:if="${accountEmail == null}" class="nav-link link-light" href="#preview">Feature preview ↓</a>
+    <form th:if="${accountEmail != null}" th:action="@{/logout}" method="post">
+        <button class="btn btn-outline-light px-3" type="submit">Log out</button>
+    </form>
+</nav>
+
+<div th:fragment="feature(icon, heading, description)" class="col">
+    <article class="card rounded-4 h-100">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"
+                     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                     th:switch="${icon}" th:class="${icon}">
+                    <path th:case="'materials'" d="M6 3H19L26 10V29H6Z M18 3V11H26 M11 16H21 M11 21H18"/>
+                    <g th:case="'galaxy'">
+                        <path d="M6 10L15 22L26 8 M15 22L24 27"/>
+                        <circle cx="6" cy="10" r="3"/><circle cx="15" cy="22" r="3"/>
+                        <circle cx="26" cy="8" r="3"/><circle cx="24" cy="27" r="2"/>
+                    </g>
+                    <g th:case="'playtime'">
+                        <circle cx="16" cy="17" r="12"/><path d="M13 2H19 M16 5V2 M16 10V17L21 20"/>
+                    </g>
+                </svg>
+                <span class="badge rounded-pill border text-body-secondary fw-medium px-3 py-2">Planned</span>
+            </div>
+            <h3 class="h5 fw-semibold" th:text="${heading}"></h3>
+            <p class="card-text text-body-secondary" th:text="${description}"></p>
+        </div>
+    </article>
+</div>
+</body>
+</html>

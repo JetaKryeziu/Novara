@@ -1,0 +1,45 @@
+[data-bs-theme="dark"] {
+    --bs-body-bg: #090d19;
+    --bs-body-color: #eff2ff;
+    --bs-secondary-color: #aab5ce;
+    --bs-border-color: #2a344c;
+    --violet: #aaa3ff;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 75% 32%, #251e493d, transparent 55%), var(--bs-body-bg);
+}
+
+.container { max-width: 1176px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; }
+.eyebrow, .materials { color: var(--violet); }
+.galaxy { color: #f4aac5; }
+.playtime { color: #7de2bf; }
+
+h1 {
+    max-width: 5.8em;
+    font-size: clamp(2.65rem, 7.3vw, 5.75rem);
+    line-height: 1.03;
+    letter-spacing: -.055em;
+    background: linear-gradient(155deg, white 25%, var(--violet) 88%);
+    background-clip: text;
+    color: transparent;
+}
+
+.lead { max-width: 39ch; font-weight: 400; }
+.card { --bs-card-bg: #121827; --bs-card-border-color: var(--bs-border-color); }
+.btn-primary {
+    --bs-btn-bg: var(--violet);
+    --bs-btn-color: #090d19;
+    --bs-btn-hover-bg: #c4bfff;
+    --bs-btn-hover-color: #090d19;
+    --bs-btn-active-bg: #938ae9;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-focus-shadow-rgb: 170, 163, 255;
+}
+
+@media (forced-colors: active) {
+    h1 { color: CanvasText; }
+}

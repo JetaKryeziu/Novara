@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 510" width="660" height="510">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#7561ee" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#6441cb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx=".28" cy=".15" r=".85">
+      <stop stop-color="#faf0ff"/>
+      <stop offset=".23" stop-color="#c9b4ff"/>
+      <stop offset=".54" stop-color="#8868ed"/>
+      <stop offset=".85" stop-color="#3d2892"/>
+      <stop offset="1" stop-color="#18173b"/>
+    </radialGradient>
+    <linearGradient id="rings">
+      <stop stop-color="#8c89ff"/><stop offset=".35" stop-color="#e1dcff"/>
+      <stop offset=".74" stop-color="#a69aff"/><stop offset="1" stop-color="#645bc3"/>
+    </linearGradient>
+    <radialGradient id="moon" cx=".27" cy=".2" r=".82">
+      <stop stop-color="#eeffff"/><stop offset=".5" stop-color="#79d9d8"/><stop offset="1" stop-color="#16344d"/>
+    </radialGradient>
+    <pattern id="stars" width="163" height="137" patternUnits="userSpaceOnUse" fill="#e4e0ff">
+      <circle cx="32" cy="65" r="1"/><circle cx="105" cy="95" r="1.6"/>
+      <circle cx="70" cy="30" r=".8"/><circle cx="17" cy="5" r=".6"/>
+      <circle cx="77" cy="116" r=".7"/><circle cx="147" cy="49" r="1.2"/>
+    </pattern>
+    <path id="spark" d="M0-14Q1-1 10 0Q1 1 0 14Q-1 1-10 0Q-1-1 0-14" fill="#f7f4ff"/>
+    <clipPath id="sphere"><circle r="147"/></clipPath>
+    <g id="band" fill="none" stroke="url(#rings)">
+      <ellipse rx="295" ry="52" stroke-width="1.5"/>
+      <ellipse rx="284" ry="48" stroke-width="7" opacity=".82"/>
+      <ellipse rx="266" ry="43" stroke-width="2"/>
+      <ellipse rx="253" ry="40" stroke-width="11" opacity=".32"/>
+    </g>
+    <clipPath id="front"><path d="M-310 0H310V85H-310Z"/></clipPath>
+  </defs>
+  <ellipse cx="325" cy="250" rx="320" ry="250" fill="url(#halo)"/>
+  <path fill="url(#stars)" opacity=".7" d="M0 0H660V510H0Z"/>
+  <g transform="translate(335 252)">
+    <g fill="none" stroke="#b1a9fa" stroke-opacity=".29">
+      <ellipse rx="288" ry="175" transform="rotate(31)" stroke-dasharray="4 7"/>
+      <ellipse rx="198" ry="242" transform="rotate(37)"/>
+    </g>
+    <g transform="rotate(-23)">
+      <use href="#band"/>
+      <circle r="147" fill="url(#planet)" stroke="#afa3ff" stroke-width="1.3"/>
+      <g clip-path="url(#sphere)" fill="none">
+        <path d="M-164-95Q-5-19 164-94M-164 14Q-5 92 164 10" stroke="#f6e2ff" stroke-width="19" opacity=".12"/>
+        <path d="M-164-80Q-5 1 164-76M-164-37Q-5 46 164-34M-164 77Q0 148 164 71" stroke="#fff" stroke-width="3" opacity=".2"/>
+        <path d="M-164-65Q-5 17 164-62M-164 53Q-5 126 164 47" stroke="#32186c" stroke-width="12" opacity=".13"/>
+      </g>
+      <use href="#band" clip-path="url(#front)"/>
+    </g>
+  </g>
+  <circle cx="532" cy="98" r="29" fill="url(#moon)"/>
+  <circle cx="173" cy="406" r="18" fill="url(#planet)"/>
+  <circle cx="512" cy="418" r="6" fill="#f4aac5"/>
+  <use href="#spark" x="106" y="166"/><use href="#spark" x="590" y="313"/>
+  <use href="#spark" x="370" y="43"/><use href="#spark" x="301" y="467"/>
+</svg>
