@@ -175,6 +175,8 @@ MySQL server.
 
 ## Architecture
 
+See [N08](N08.md) for package conventions, transaction boundaries, ownership checks and shared DTOs.
+
 Novara follows a layered architecture:
 
 ```text
