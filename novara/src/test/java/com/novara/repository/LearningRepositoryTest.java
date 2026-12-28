@@ -1,6 +1,7 @@
 package com.novara.repository;
 
 import com.novara.entity.*;
+import com.novara.service.QuestionResponseMapper;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,8 +11,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Instant;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -39,6 +42,8 @@ class LearningRepositoryTest {
     @Autowired QuestionAttemptRepository attempts;
     @Autowired PlaytimeTransactionRepository ledger;
     @Autowired GameSessionRepository sessions;
+    @Autowired QuestionResponseMapper responseMapper;
+    @Autowired JsonMapper json;
 
     private User student;
     private LectureMaterial material;
@@ -63,6 +68,24 @@ class LearningRepositoryTest {
 
     private Question question(QuestionKind kind) {
         return questions.save(new Question(star, kind, 1, "Prompt", "Explanation", 3, 1));
+    }
+
+    @Test
+    void studentJsonContainsOnlyDisplayFieldsInPositionOrder() {
+        var other = options.save(new AnswerOption(base, "B", 2, false));
+        var response = responseMapper.toResponse(base, List.of(other, answer));
+        var expected = json.readTree("""
+                {"id":%d,"prompt":"Prompt","options":[{"id":%d,"text":"A"},{"id":%d,"text":"B"}]}
+                """.formatted(base.getId(), answer.getId(), other.getId()));
+        assertEquals(expected, json.readTree(json.writeValueAsString(response)));
+    }
+
+    @Test
+    void projectionRejectsForeignAndUnpersistedOptions() {
+        var foreign = options.save(new AnswerOption(question(QuestionKind.VARIANT), "B", 1, true));
+        assertThrows(IllegalArgumentException.class, () -> responseMapper.toResponse(base, List.of(answer, foreign)));
+        var pending = new AnswerOption(base, "B", 2, false);
+        assertThrows(IllegalArgumentException.class, () -> responseMapper.toResponse(base, List.of(answer, pending)));
     }
 
     @Test
