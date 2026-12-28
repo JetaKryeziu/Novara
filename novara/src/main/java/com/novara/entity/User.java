@@ -21,6 +21,7 @@ public class User {
     @Column(name = "email", nullable = false, length = 254, unique = true)
     private String email;
 
+    @com.fasterxml.jackson.annotation.JsonIgnore
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 
@@ -57,6 +58,10 @@ public class User {
 
     public String getEmail() {
         return email;
+    }
+
+    public String passwordHashForAuthentication() {
+        return passwordHash;
     }
 
     public String getDisplayName() {
